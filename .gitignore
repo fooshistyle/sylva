@@ -1,0 +1,22 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Données (trop lourdes pour Git)
+data/raw/*
+data/processed/*
+data/test_lyon/*
+!data/**/.gitkeep
+
+# Modèles et logs d'entraînement
+models/*
+!models/.gitkeep
+logs/*
+!logs/.gitkeep
+emissions.csv
+
+# Secrets
+.env

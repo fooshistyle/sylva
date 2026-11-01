@@ -1,0 +1,26 @@
+# Deep learning (stack du cours Alyra)
+tensorflow
+tensorboard
+
+# Data et ML classique
+numpy
+pandas
+scikit-learn
+scikit-image
+pillow
+
+# Visualisation et notebooks
+matplotlib
+seaborn
+jupyterlab
+
+# Empreinte carbone et explicabilité
+codecarbon
+shap
+
+# API, dashboard et tests
+fastapi
+uvicorn
+python-multipart
+streamlit
+pytest
