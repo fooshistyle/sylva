@@ -2,12 +2,15 @@
 
 Toutes les photos d'une même observation (même arbre, même jour) vont dans le même split,
 pour éviter qu'une photo du test ressemble presque à l'identique à une photo d'entraînement.
+Les fichiers strictement identiques (même photo publiée dans deux observations) sont
+retirés avant le découpage : on n'en garde qu'un exemplaire.
 Le découpage est stratifié par espèce et reproductible (graine fixe).
 
 Usage : python scripts/make_splits.py
 Sortie : data/splits.csv (une ligne par photo, colonne `split`)
 """
 import csv
+import hashlib
 import random
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -21,6 +24,17 @@ SORTIE = RACINE / "data" / "splits.csv"
 
 def main():
     lignes = list(csv.DictReader(MANIFESTE.open(encoding="utf-8")))
+
+    # retrait des doublons exacts (comparaison du contenu des fichiers)
+    vus, uniques = set(), []
+    for ligne in lignes:
+        chemin = RACINE / "data" / "raw" / "gbif" / ligne["dossier"] / ligne["fichier"]
+        empreinte = hashlib.md5(chemin.read_bytes()).hexdigest()
+        if empreinte not in vus:
+            vus.add(empreinte)
+            uniques.append(ligne)
+    print(f"Doublons exacts retirés : {len(lignes) - len(uniques)}")
+    lignes = uniques
 
     # photos regroupées par espèce puis par observation
     obs_par_espece = defaultdict(lambda: defaultdict(list))

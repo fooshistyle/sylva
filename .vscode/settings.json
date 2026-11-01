@@ -1,0 +1,19 @@
+{
+  "files.watcherExclude": {
+    "**/data/raw/**": true,
+    "**/.venv/**": true,
+    "**/models/**": true,
+    "**/logs/**": true
+  },
+  "search.exclude": {
+    "**/data/raw": true,
+    "**/.venv": true,
+    "**/models": true,
+    "**/logs": true
+  },
+  "files.exclude": {
+    "**/data/raw/gbif": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "jupyter.notebookFileRoot": "${fileDirname}"
+}
