@@ -1,6 +1,7 @@
 # Environnement
 .venv/
 __pycache__/
+.pytest_cache/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
