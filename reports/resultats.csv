@@ -1,0 +1,4 @@
+modele,split,top1,top3,f1_macro,rappel_invasives,co2_g,duree_s
+Hasard,val,0.0503,0.1502,0.0499,0.0437,0.0,
+SVM RBF,val,0.1757,0.3622,0.1695,0.1967,0.006,15.0
+Forêt aléatoire,val,0.2558,0.4777,0.23,0.2404,0.053,39.0
