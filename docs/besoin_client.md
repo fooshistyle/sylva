@@ -38,7 +38,6 @@ Ce sont des utilisateurs de terrain, motivés mais **pas forcément botanistes**
 | Précision top-3 sur les 20 espèces | ≥ 85 % | L'utilisateur choisit parmi 3 propositions |
 | Rappel sur les 3 espèces envahissantes | ≥ 80 % | Rater une invasive coûte plus cher qu'une fausse alerte |
 | Temps de réponse | < 2 s | Usage sur le terrain, photo après photo |
-| Fonctionne sur des photos d'hiver | Mesuré sur le jeu de test Vancia | Saison d'intervention |
 
 Les cibles chiffrées sont des objectifs de départ, à confronter aux résultats réels.
 
