@@ -3,14 +3,14 @@
 ## Client final
 
 **Gestionnaires et bénévoles d'espaces naturels périurbains** : agents d'une commune ou de la Métropole,
-membres d'associations naturalistes, qui suivent l'état d'une forêt comme celle de Vancia (Rillieux-la-Pape).
+membres d'associations naturalistes, qui suivent l'état des forêts autour de Lyon.
 
 Ce sont des utilisateurs de terrain, motivés mais **pas forcément botanistes**.
 
 ## Contexte et problème
 
 - Les forêts périurbaines sont colonisées par des **espèces exotiques envahissantes**. Trois sont
-  présentes autour de Vancia et dans le périmètre de Sylva : l'**ailante** (*Ailanthus altissima*),
+  présentes autour de Lyon et dans le périmètre de Sylva : l'**ailante** (*Ailanthus altissima*),
   le **robinier faux-acacia** (*Robinia pseudoacacia*) et le **laurier-cerise** (*Prunus laurocerasus*).
   Elles concurrencent les essences locales (chênes, charmes, érables...).
 - Pour agir (surveiller, arracher, replanter), il faut d'abord **savoir où elles sont**. Cela passe par

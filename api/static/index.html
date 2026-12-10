@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylva – Quel est cet arbre ?</title>
+<style>
+  :root { --vert: #2f6b3f; --vert-clair: #e8f2ea; --rouge: #b3261e; --rouge-clair: #fbe9e7; --gris: #5f6368; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f8f6; color: #1f2421; }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 18px 48px; }
+  h1 { margin: 0; font-size: 1.9rem; color: var(--vert); }
+  .sous-titre { margin: 4px 0 24px; color: var(--gris); }
+  label.bouton { display: block; text-align: center; background: var(--vert); color: #fff; padding: 16px;
+                 border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+  input[type=file] { display: none; }
+  #apercu { display: none; width: 100%; max-height: 340px; object-fit: cover; border-radius: 12px; margin-top: 18px; }
+  #attente { display: none; text-align: center; color: var(--gris); margin-top: 18px; }
+  .alerte { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--rouge-clair);
+            color: var(--rouge); font-weight: 600; border: 1px solid #f2b8b5; }
+  .doute { display: none; margin-top: 18px; padding: 12px 16px; border-radius: 12px; background: #fff7e0; color: #7a5b00; }
+  .carte { background: #fff; border-radius: 12px; padding: 14px 16px; margin-top: 12px; border: 1px solid #e3e6e1; }
+  .carte .nom { font-weight: 600; font-size: 1.05rem; }
+  .carte .latin { color: var(--gris); font-style: italic; font-size: .9rem; }
+  .barre { height: 8px; background: #eceeea; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .barre div { height: 100%; background: var(--vert); }
+  .carte.envahissante .barre div { background: var(--rouge); }
+  .pourcent { float: right; font-weight: 600; }
+  .badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 10px; font-size: .75rem;
+           background: var(--rouge-clair); color: var(--rouge); font-weight: 600; font-style: normal; }
+  footer { margin-top: 32px; font-size: .8rem; color: var(--gris); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sylva</h1>
+  <p class="sous-titre">Photographiez un arbre : feuille, écorce, fleur ou silhouette.</p>
+
+  <label class="bouton" for="photo">Prendre ou choisir une photo</label>
+  <input type="file" id="photo" accept="image/*" capture="environment">
+
+  <img id="apercu" alt="Photo envoyée">
+  <p id="attente">Analyse en cours…</p>
+  <div class="alerte" id="alerte">Attention : espèce envahissante possible. À signaler au gestionnaire du site.</div>
+  <div class="doute" id="doute">Sylva n'est pas sûr. Essayez une autre photo (une feuille bien visible, par exemple).</div>
+  <div id="resultats"></div>
+
+  <footer>Sylva reconnaît 20 espèces d'arbres courantes autour de Lyon. C'est une aide, pas un avis d'expert.<br>
+    <span id="version"></span></footer>
+</main>
+<script>
+const entree = document.getElementById("photo");
+entree.addEventListener("change", async () => {
+  const fichier = entree.files[0];
+  if (!fichier) return;
+  const apercu = document.getElementById("apercu");
+  apercu.src = URL.createObjectURL(fichier); apercu.style.display = "block";
+  ["alerte", "doute"].forEach(id => document.getElementById(id).style.display = "none");
+  document.getElementById("resultats").innerHTML = "";
+  document.getElementById("attente").style.display = "block";
+
+  const formulaire = new FormData();
+  formulaire.append("photo", fichier);
+  try {
+    const reponse = await fetch("predire", { method: "POST", body: formulaire });
+    const donnees = await reponse.json();
+    if (!reponse.ok) throw new Error(donnees.detail || "Erreur");
+    afficher(donnees);
+  } catch (e) {
+    document.getElementById("resultats").innerHTML = `<div class="carte">Impossible d'analyser la photo : ${e.message}</div>`;
+  } finally {
+    document.getElementById("attente").style.display = "none";
+  }
+});
+
+function afficher(d) {
+  if (d.alerte_envahissante) document.getElementById("alerte").style.display = "block";
+  if (!d.sur) document.getElementById("doute").style.display = "block";
+  document.getElementById("resultats").innerHTML = d.propositions.map(p => `
+    <div class="carte ${p.envahissante ? "envahissante" : ""}">
+      <span class="pourcent">${Math.round(p.confiance * 100)} %</span>
+      <div class="nom">${p.nom_commun}${p.envahissante ? '<span class="badge">envahissante</span>' : ""}</div>
+      <div class="latin">${p.espece}</div>
+      <div class="barre"><div style="width:${Math.round(p.confiance * 100)}%"></div></div>
+    </div>`).join("");
+  document.getElementById("version").textContent = `Modèle ${d.version_modele} · réponse en ${d.duree_ms} ms`;
+}
+</script>
+</body>
+</html>

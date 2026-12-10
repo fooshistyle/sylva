@@ -49,8 +49,17 @@ def _selection(split: str) -> tuple[list[str], np.ndarray]:
 # ---------------------------------------------------------------- images
 
 def charger_image(chemin: tf.Tensor, taille: int = TAILLE_IMAGE) -> tf.Tensor:
-    """Lit un JPEG, ramène le petit côté à `taille` et recadre au centre. Sortie float32 [0, 255]."""
-    image = tf.io.decode_jpeg(tf.io.read_file(chemin), channels=3)
+    """Lit une image sur le disque, ramène le petit côté à `taille` et recadre au centre."""
+    return preparer_image(tf.io.read_file(chemin), taille)
+
+
+def preparer_image(octets: tf.Tensor, taille: int = TAILLE_IMAGE) -> tf.Tensor:
+    """Décode une image (JPEG ou PNG), ramène le petit côté à `taille` et recadre au centre.
+
+    Utilisée à l'entraînement ET par l'API : la photo envoyée par l'utilisateur subit
+    exactement le même prétraitement que les photos d'entraînement. Sortie float32 [0, 255].
+    """
+    image = tf.io.decode_image(octets, channels=3, expand_animations=False)
     hauteur = tf.cast(tf.shape(image)[0], tf.float32)
     largeur = tf.cast(tf.shape(image)[1], tf.float32)
     echelle = taille / tf.minimum(hauteur, largeur)

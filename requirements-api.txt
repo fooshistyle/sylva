@@ -1,0 +1,8 @@
+# Dépendances minimales pour faire tourner l'API en production (image Docker)
+tensorflow==2.21.0
+keras==3.15.1
+numpy==2.4.6
+pandas==3.1.0
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.33

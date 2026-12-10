@@ -1,0 +1,6 @@
+Photos de démonstration Sylva
+Issues du jeu de TEST : le modèle ne les a jamais vues pendant l'entraînement.
+
+1_ailante_Ailanthus_altissima_ENVAHISSANTE.jpg : photo de Samuel Paitreault via iNaturalist / GBIF, licence CC-BY 4.0, pays FR
+2_hetre_Fagus_sylvatica.jpg : photo de Dave via iNaturalist / GBIF, licence CC-BY 4.0, pays GB
+3_marronnier_Aesculus_hippocastanum.jpg : photo de olmagon via iNaturalist / GBIF, licence CC-BY 4.0, pays GB

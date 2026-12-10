@@ -1,0 +1,9 @@
+.venv
+data
+logs
+notebooks
+reports
+.git
+**/__pycache__
+models/cnn_maison
+models/*.joblib
