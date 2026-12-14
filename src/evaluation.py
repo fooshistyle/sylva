@@ -11,7 +11,7 @@ import pandas as pd
 import seaborn as sns
 from sklearn.metrics import confusion_matrix, f1_score, recall_score, top_k_accuracy_score
 
-from src.data import ESPECES_INVASIVES, RACINE
+from src.data import ESPECES_INVASIVES, RACINE, nom_complet
 
 FICHIER_RESULTATS = RACINE / "reports" / "resultats.csv"
 
@@ -47,9 +47,10 @@ def enregistrer(resultat: dict) -> pd.DataFrame:
 def tracer_confusion(y_vrai, y_pred, classes, titre, fichier: Path | None = None):
     """Matrice de confusion normalisée par ligne (rappel par espèce)."""
     mat = confusion_matrix(y_vrai, y_pred, labels=np.arange(len(classes)), normalize="true")
-    fig, ax = plt.subplots(figsize=(11, 9))
+    noms = [nom_complet(c) for c in classes]   # « Houx (Ilex aquifolium) »
+    fig, ax = plt.subplots(figsize=(13, 11))
     sns.heatmap(mat, cmap="Greens", vmin=0, vmax=1, annot=True, fmt=".2f", annot_kws={"size": 7},
-                xticklabels=classes, yticklabels=classes, cbar=False, ax=ax)
+                xticklabels=noms, yticklabels=noms, cbar=False, ax=ax)
     ax.set_xlabel("Espèce prédite"); ax.set_ylabel("Espèce réelle"); ax.set_title(titre)
     plt.setp(ax.get_xticklabels(), rotation=60, ha="right", fontsize=8)
     plt.setp(ax.get_yticklabels(), fontsize=8)

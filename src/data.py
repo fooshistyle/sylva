@@ -22,6 +22,24 @@ TAILLE_IMAGE = 224
 GRAINE = 42
 ESPECES_INVASIVES = {"Ailanthus altissima", "Robinia pseudoacacia", "Prunus laurocerasus"}
 
+NOMS_COMMUNS = {
+    "Acer campestre": "Érable champêtre", "Acer platanoides": "Érable plane",
+    "Acer pseudoplatanus": "Érable sycomore", "Aesculus hippocastanum": "Marronnier d'Inde",
+    "Ailanthus altissima": "Ailante glanduleux", "Carpinus betulus": "Charme",
+    "Corylus avellana": "Noisetier", "Crataegus monogyna": "Aubépine",
+    "Fagus sylvatica": "Hêtre", "Fraxinus excelsior": "Frêne élevé",
+    "Ilex aquifolium": "Houx", "Juglans regia": "Noyer", "Populus nigra": "Peuplier noir",
+    "Prunus avium": "Merisier", "Prunus laurocerasus": "Laurier-cerise",
+    "Quercus pubescens": "Chêne pubescent", "Quercus robur": "Chêne pédonculé",
+    "Robinia pseudoacacia": "Robinier faux-acacia", "Sambucus nigra": "Sureau noir",
+    "Ulmus minor": "Orme champêtre",
+}
+
+
+def nom_complet(nom_latin: str) -> str:
+    """« Houx (Ilex aquifolium) » : le nom français, puis le nom latin."""
+    return f"{NOMS_COMMUNS.get(nom_latin, nom_latin)} ({nom_latin})"
+
 
 # ---------------------------------------------------------------- métadonnées
 

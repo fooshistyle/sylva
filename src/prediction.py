@@ -6,23 +6,10 @@ import keras
 import numpy as np
 import tensorflow as tf
 
-from src.data import ESPECES_INVASIVES, RACINE, TAILLE_IMAGE, preparer_image
+from src.data import ESPECES_INVASIVES, NOMS_COMMUNS, RACINE, TAILLE_IMAGE, preparer_image
 
 DOSSIER_MODELE = RACINE / "models" / "transfer"
 SEUIL_CONFIANCE = 0.40   # en dessous, Sylva préfère dire « je ne suis pas sûr »
-
-NOMS_COMMUNS = {
-    "Acer campestre": "Érable champêtre", "Acer platanoides": "Érable plane",
-    "Acer pseudoplatanus": "Érable sycomore", "Aesculus hippocastanum": "Marronnier d'Inde",
-    "Ailanthus altissima": "Ailante glanduleux", "Carpinus betulus": "Charme",
-    "Corylus avellana": "Noisetier", "Crataegus monogyna": "Aubépine",
-    "Fagus sylvatica": "Hêtre", "Fraxinus excelsior": "Frêne élevé",
-    "Ilex aquifolium": "Houx", "Juglans regia": "Noyer", "Populus nigra": "Peuplier noir",
-    "Prunus avium": "Merisier", "Prunus laurocerasus": "Laurier-cerise",
-    "Quercus pubescens": "Chêne pubescent", "Quercus robur": "Chêne pédonculé",
-    "Robinia pseudoacacia": "Robinier faux-acacia", "Sambucus nigra": "Sureau noir",
-    "Ulmus minor": "Orme champêtre",
-}
 
 
 class Predicteur:
